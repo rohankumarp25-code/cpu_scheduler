@@ -749,11 +749,11 @@ features unless they have been implemented.
 
 ## 20. Team Contributions
 
-  Team Member         Contribution
+  Team Member         USN
   ------------------- ----------------------------------
-  \[Team Member 1\]   \[Insert verified contribution\]
-  \[Team Member 2\]   \[Insert verified contribution\]
-  \[Team Member 3\]   \[Insert verified contribution\]
+  \[Rohan Kumar P\]   \[1RZ25CS140\]
+  \[Rohan G\]   \[1RZ25CS139\]
+  \[Nandan Gowtham M\]   \[RVCE26BCS433\]
 
 Replace placeholders with the actual names and work performed by each
 member.
