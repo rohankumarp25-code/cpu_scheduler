@@ -234,55 +234,218 @@ void testBankersAlgorithm(void)
         printf("\nSystem is in an UNSAFE state.\n");
     }
 }
+// Display Main Menu
+void displayMenu()
+{
+    printf("\n============================================\n");
+    printf(" CPU PROCESS & RESOURCE MANAGEMENT SYSTEM\n");
+    printf("============================================\n");
 
+    printf("\n1. Add Process");
+    printf("\n2. Display Processes");
+    printf("\n3. Remove Process");
+    printf("\n4. Update Process");
+    printf("\n5. CPU Scheduling");
+    printf("\n6. Compare Scheduling Algorithms");
+    printf("\n7. Resource Management (Banker's Algorithm)");
+    printf("\n8. Exit");
+
+    printf("\n\nEnter your choice: ");
+}
+
+
+// Display Scheduling Submenu
+void displaySchedulingMenu()
+{
+    printf("\n============================================\n");
+    printf("             CPU SCHEDULING\n");
+    printf("============================================\n");
+
+    printf("\n1. First Come First Serve (FCFS)");
+    printf("\n2. Shortest Job First (SJF)");
+    printf("\n3. Priority Scheduling");
+    printf("\n4. Round Robin");
+    printf("\n5. Back to Main Menu");
+
+    printf("\n\nEnter your choice: ");
+}
+
+
+void runSelectedScheduling(ProcessList *list)
+{
+    int choice;
+    int quantum;
+
+    displaySchedulingMenu();
+    scanf("%d", &choice);
+
+    Process processes[MAX_PROCESSES];
+    int count = 0;
+
+    if (!loadProcesses(list, processes, &count)) {
+        printf("Maximum process limit exceeded.\n");
+        return;
+    }
+
+    GanttChart chart;
+
+    switch (choice)
+    {
+        case 1:
+            scheduleFCFS(processes, count, &chart);
+            printf("\nFCFS Scheduling\n");
+            break;
+
+        case 2:
+            scheduleSJF(processes, count, &chart);
+            printf("\nSJF Scheduling\n");
+            break;
+
+        case 3:
+            schedulePriority(processes, count, &chart);
+            printf("\nPriority Scheduling\n");
+            break;
+
+        case 4:
+            printf("Enter Time Quantum: ");
+            scanf("%d", &quantum);
+
+            if (quantum <= 0) {
+                printf("Invalid time quantum.\n");
+                return;
+            }
+
+            scheduleRR(processes, count, quantum, &chart);
+            printf("\nRound Robin Scheduling\n");
+            break;
+
+        case 5:
+            return;
+
+        default:
+            printf("Invalid choice.\n");
+            return;
+    }
+
+    displayGanttChart(&chart);
+
+    double avgWT, avgTAT, avgRT;
+
+    calculateMetrics(processes, count);
+
+    calculateAverages(
+        processes, count,
+        &avgWT, &avgTAT, &avgRT
+    );
+
+    printf("\nAverage Waiting Time: %.2f", avgWT);
+    printf("\nAverage Turnaround Time: %.2f", avgTAT);
+    printf("\nAverage Response Time: %.2f\n", avgRT);
+}
 
 // Main function
+
 int main(void)
 {
-    // =====================================
-    // STAGE 1: PROCESS MANAGEMENT
-    // =====================================
-
     ProcessList processList;
-
     initializeProcessList(&processList);
 
-    Process p1 = createProcess(1, 0, 5, 2);
-    Process p2 = createProcess(2, 1, 3, 1);
-    Process p3 = createProcess(3, 2, 8, 3);
+    int choice;
+    int id, arrival, burst, priority;
 
-    addProcess(&processList, p1);
-    addProcess(&processList, p2);
-    addProcess(&processList, p3);
+    while (1)
+    {
+        displayMenu();
+        scanf("%d", &choice);
 
-    printf("\n========== PROCESS MANAGEMENT ==========\n");
+        switch (choice)
+        {
+            case 1:
+                printf("Enter Process ID: ");
+                scanf("%d", &id);
 
-    displayProcesses(&processList);
+                printf("Enter Arrival Time: ");
+                scanf("%d", &arrival);
 
+                printf("Enter Burst Time: ");
+                scanf("%d", &burst);
 
-    // =====================================
-    // STAGES 2, 3, 4 AND 5:
-    // CPU SCHEDULING AND COMPARISON
-    // =====================================
+                printf("Enter Priority: ");
+                scanf("%d", &priority);
 
-    compareAllAlgorithms(&processList);
+                if (arrival < 0 || burst <= 0) {
+                    printf("Invalid process details.\n");
+                    break;
+                }
 
+                addProcess(
+                    &processList,
+                    createProcess(id, arrival, burst, priority)
+                );
 
-    // =====================================
-    // STAGE 6: RESOURCE MANAGEMENT
-    // BANKER'S ALGORITHM
-    // =====================================
+                printf("Process added successfully.\n");
+                break;
 
-    testBankersAlgorithm();
+            case 2:
+                displayProcesses(&processList);
+                break;
 
+            case 3:
+                printf("Enter Process ID to remove: ");
+                scanf("%d", &id);
 
-    // =====================================
-    // FREE MEMORY
-    // =====================================
+                if (removeProcess(&processList, id))
+                    printf("Process removed successfully.\n");
+                else
+                    printf("Process not found.\n");
 
-    freeProcessList(&processList);
+                break;
 
-    printf("\nBackend execution completed successfully.\n");
+            case 4:
+                printf("Enter Process ID to update: ");
+                scanf("%d", &id);
 
-    return 0;
+                printf("Enter new Arrival Time: ");
+                scanf("%d", &arrival);
+
+                printf("Enter new Burst Time: ");
+                scanf("%d", &burst);
+
+                printf("Enter new Priority: ");
+                scanf("%d", &priority);
+
+                if (arrival < 0 || burst <= 0) {
+                    printf("Invalid process details.\n");
+                    break;
+                }
+
+                if (updateProcess(
+                    &processList, id, arrival, burst, priority))
+                    printf("Process updated successfully.\n");
+                else
+                    printf("Update failed. Check process ID and state.\n");
+
+                break;
+
+            case 5:
+                runSelectedScheduling(&processList);
+                break;
+
+            case 6:
+                compareAllAlgorithms(&processList);
+                break;
+
+            case 7:
+                testBankersAlgorithm();
+                break;
+
+            case 8:
+                freeProcessList(&processList);
+                printf("Exiting program. Goodbye!\n");
+                return 0;
+
+            default:
+                printf("Invalid choice. Try again.\n");
+        }
+    }
 }
