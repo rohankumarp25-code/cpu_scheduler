@@ -1,5 +1,6 @@
 #include "scheduling.h"
 #include "string.h"
+#include <limits.h>
 void scheduleFCFS(Process processes[], int count, GanttChart *chart)
 {
     if (count <= 0)
@@ -73,6 +74,82 @@ void scheduleFCFS(Process processes[], int count, GanttChart *chart)
     }
 
     // Calculate individual metrics
+    calculateMetrics(processes, count);
+}
+void scheduleSJF(Process processes[], int count, GanttChart *chart)
+{
+    if (count <= 0)
+        return;
+
+    resetSchedulingData(processes, count);
+    chart->count = 0;
+
+    int currentTime = 0;
+    int completed = 0;
+
+    while (completed < count)
+    {
+        int shortestIndex = -1;
+        int shortestBurst = INT_MAX;
+
+        // Find the shortest available process
+        for (int i = 0; i < count; i++)
+        {
+            if (processes[i].state != TERMINATED &&
+                processes[i].arrivalTime <= currentTime)
+            {
+                if (processes[i].burstTime < shortestBurst)
+                {
+                    shortestBurst = processes[i].burstTime;
+                    shortestIndex = i;
+                }
+            }
+        }
+
+        // No process has arrived yet: CPU is idle
+        if (shortestIndex == -1)
+        {
+            int nextArrival = INT_MAX;
+
+            for (int i = 0; i < count; i++)
+            {
+                if (processes[i].state != TERMINATED &&
+                    processes[i].arrivalTime < nextArrival)
+                {
+                    nextArrival = processes[i].arrivalTime;
+                }
+            }
+
+            chart->entries[chart->count].processID = -1;
+            chart->entries[chart->count].startTime = currentTime;
+            chart->entries[chart->count].endTime = nextArrival;
+            chart->count++;
+
+            currentTime = nextArrival;
+            continue;
+        }
+
+        // Execute selected process
+        processes[shortestIndex].firstStartTime = currentTime;
+
+        int startTime = currentTime;
+        currentTime += processes[shortestIndex].burstTime;
+
+        processes[shortestIndex].completionTime = currentTime;
+        processes[shortestIndex].remainingTime = 0;
+        processes[shortestIndex].state = TERMINATED;
+
+        // Add execution to Gantt chart
+        chart->entries[chart->count].processID =
+            processes[shortestIndex].processID;
+
+        chart->entries[chart->count].startTime = startTime;
+        chart->entries[chart->count].endTime = currentTime;
+
+        chart->count++;
+        completed++;
+    }
+
     calculateMetrics(processes, count);
 }
 void resetSchedulingData(Process processes[], int count)
