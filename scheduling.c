@@ -488,7 +488,3 @@ void displayGanttChart(GanttChart *chart)
 
     printf("\n\n");
 }
-int main(){
-
-return 0;
-}

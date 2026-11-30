@@ -1,4 +1,4 @@
-#define PROCESS_H
+#ifndef PROCESS_H
 #define PROCESS_H
 
 #include <stdio.h>
@@ -59,3 +59,4 @@ int updateProcess(ProcessList *list, int processID,
                   int arrivalTime, int burstTime, int priority);
 
 void freeProcessList(ProcessList *list);
+#endif

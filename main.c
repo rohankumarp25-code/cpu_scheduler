@@ -2,225 +2,287 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#define MAX_PROCESSES 100
-#define MAX_RESOURCES 10
-enum ProcessState {
-    NEW,
-    READY,
-    RUNNING,
-    TERMINATED
-};
+#include "process.h"
+#include "scheduling.h"
+#include "queue.h"
+#include "resource.h"
 
+#define TIME_QUANTUM 2
+
+// Different scheduling algorithms
+typedef enum {
+    FCFS,
+    SJF,
+    PRIORITY,
+    ROUND_ROBIN
+} Algorithm;
+
+// Stores average metrics for comparison
 typedef struct {
-    int processID;
-    int arrivalTime;
-    int burstTime;
-    int priority;
+    double avgWT;
+    double avgTAT;
+    double avgRT;
+} AlgorithmMetrics;
 
-    int remainingTime;
-    int firstStartTime;
-    int completionTime;
-    int turnaroundTime;
-    int waitingTime;
-    int responseTime;
 
-    enum ProcessState state;
-} Process;
-
-typedef struct ProcessNode {
-    Process data;
-    struct ProcessNode *next;
-} ProcessNode;
-
-typedef struct {
-    ProcessNode *head;
-    int size;
-} ProcessList;
-
-typedef struct {
-    int processIDs[MAX_PROCESSES];
-    int front;
-    int rear;
-    int size;
-} Queue;
-
-typedef struct {
-    int processID;
-    int startTime;
-    int endTime;
-} GanttEntry;
-
-typedef struct {
-    int processCount;
-    int resourceCount;
-
-    int total[MAX_RESOURCES];
-    int available[MAX_RESOURCES];
-
-    int allocation[MAX_PROCESSES][MAX_RESOURCES];
-    int maximum[MAX_PROCESSES][MAX_RESOURCES];
-    int need[MAX_PROCESSES][MAX_RESOURCES];
-} ResourceState;
-void initializeProcessList(ProcessList *list)
+// Convert linked list into a process array
+int loadProcesses(ProcessList *list, Process processes[], int *count)
 {
-    list->head = NULL;
-    list->size = 0;
-}
-Process createProcess(int processID, int arrivalTime,
-                      int burstTime, int priority)
-{
-    Process p;
-
-    p.processID = processID;
-    p.arrivalTime = arrivalTime;
-    p.burstTime = burstTime;
-    p.priority = priority;
-
-    p.remainingTime = burstTime;
-    p.firstStartTime = -1;
-    p.completionTime = -1;
-    p.turnaroundTime = 0;
-    p.waitingTime = 0;
-    p.responseTime = -1;
-
-    p.state = NEW;
-
-    return p;
-}
-void addProcess(ProcessList *list, Process p){
-    ProcessNode *newNode = malloc(sizeof(ProcessNode));
-    if(newNode){
-        newNode->data=p;
-        newNode->next=NULL;
-    }
-    else 
-    return;
-    if(list->head==NULL){
-       list->head=newNode;
-    }
-    else{
-        ProcessNode *temp=list->head;
-        while(temp->next)
-            temp=temp->next;
-            temp->next=newNode;
-        
-    }
-    (list->size)++;
-
-}
-void displayProcesses(ProcessList *list){
-    if(!(list->head)){
-        printf("The process list empty is empty");
-        return;
-    }
-         ProcessNode *temp=list->head;
-         int i=1;
-         while(temp){
-            printf("Displaying Data of Process %d\n",i);
-        printf("Process ID: %d\n", temp->data.processID);
-        printf("Arrival Time: %d\n", temp->data.arrivalTime);
-        printf("Burst Time: %d\n", temp->data.burstTime);
-        printf("Priority: %d\n", temp->data.priority);
-        printf("Remaining Time: %d\n", temp->data.remainingTime);
-        printf("First Start Time: %d\n", temp->data.firstStartTime);
-        printf("Completion Time: %d\n", temp->data.completionTime);
-        printf("Turnaround Time: %d\n", temp->data.turnaroundTime);
-        printf("Waiting Time: %d\n", temp->data.waitingTime);
-        printf("Response Time: %d\n", temp->data.responseTime);
-        printf("State: %d\n", temp->data.state);
-        printf("-------------------------\n");
-                   i++;
-                   temp=temp->next;
-         }
-
-}
-ProcessNode *findProcessByID(ProcessList *list, int processID){
-    if(!(list->head)){
-        printf("process List is empty");
-        return NULL;
-    }
-    ProcessNode *temp=list->head;
-    while(temp){
-        if((temp->data).processID==processID)
-        return temp;
-        temp=temp->next;
-    }
-    return NULL;
-}
-int removeProcess(ProcessList *list, int processID){
-    if(!(list->head)){
-        printf("process List is empty");
+    if (list->size > MAX_PROCESSES)
         return 0;
-    }
-      ProcessNode *temp=list->head;
-     if((temp->data).processID==processID){
-        ProcessNode *delete=temp;
-        list->head=temp->next;
-        free(delete);
-        list->size--;
-        return 1; 
-     }
-    while(temp&&temp->next){
-     if((temp->next->data).processID==processID){
-         ProcessNode *remb=temp->next->next;
-         ProcessNode *delete=temp->next;
-         temp->next=remb;
-         free(delete);
-         list->size--;
-         return 1;
-     }
-     temp=temp->next;
-    }
-    return 0;
-}
-int updateProcess(ProcessList *list, int processID,
-                  int arrivalTime, int burstTime, int priority){
-                    ProcessNode *remb= findProcessByID(list,processID);
-                    if(remb==NULL){
-                        printf("Process doesnt exist");
-                        return 0;
-                    }
-                    else if(remb->data.state==NEW){
-                        remb->data.arrivalTime=arrivalTime;
-                        remb->data.burstTime=burstTime;
-                        remb->data.priority=priority;
-                        remb->data.remainingTime=burstTime;
-                        remb->data.firstStartTime=-1;
-                        remb->data.completionTime=-1;
-                        remb->data.turnaroundTime=0;
-                        remb->data.waitingTime=0;
-                        remb->data.responseTime=-1;
-                        remb->data.state=NEW;
-                        return 1;
-                    }
-                    printf("Cannot update a process that has already started scheduling");
-                    return 0;
-                  }
-     void freeProcessList(ProcessList *list){
-         ProcessNode *temp=list->head;
-         ProcessNode *remb;
-         if(!temp){
-            printf("process list is empty");
-            return;
-         }
-         while(temp){
-            remb=temp->next;
-            free(temp);
-            temp=remb;
-        }
-        printf("Now The processlist is empty");
-        list->size=0;
-         list->head=NULL;
-     }
 
+    *count = 0;
+
+    ProcessNode *temp = list->head;
+
+    while (temp != NULL) {
+        processes[*count] = temp->data;
+        (*count)++;
+        temp = temp->next;
+    }
+
+    return 1;
+}
+
+
+// Execute a selected scheduling algorithm
+void executeScheduling(
+    Algorithm algorithm,
+    Process processes[],
+    int count,
+    GanttChart *chart
+)
+{
+    chart->count = 0;
+
+    switch (algorithm) {
+
+        case FCFS:
+            scheduleFCFS(processes, count, chart);
+            break;
+
+        case SJF:
+            scheduleSJF(processes, count, chart);
+            break;
+
+        case PRIORITY:
+            schedulePriority(processes, count, chart);
+            break;
+
+        case ROUND_ROBIN:
+            scheduleRR(processes, count, TIME_QUANTUM, chart);
+            break;
+    }
+}
+
+
+// Run one algorithm and display its results
+AlgorithmMetrics runAndDisplay(
+    Algorithm algorithm,
+    const char *algorithmName,
+    ProcessList *originalList
+)
+{
+    Process processes[MAX_PROCESSES];
+    int count = 0;
+
+    AlgorithmMetrics metrics = {0, 0, 0};
+
+    if (!loadProcesses(originalList, processes, &count)) {
+        printf("Maximum process limit exceeded.\n");
+        return metrics;
+    }
+
+    GanttChart chart;
+
+    printf("\n========================================\n");
+    printf("%s SCHEDULING\n", algorithmName);
+    printf("========================================\n");
+
+    executeScheduling(algorithm, processes, count, &chart);
+
+    displayGanttChart(&chart);
+
+    calculateMetrics(processes, count);
+
+    calculateAverages(
+        processes,
+        count,
+        &metrics.avgWT,
+        &metrics.avgTAT,
+        &metrics.avgRT
+    );
+
+    printf("\nAverage Waiting Time: %.2f", metrics.avgWT);
+    printf("\nAverage Turnaround Time: %.2f", metrics.avgTAT);
+    printf("\nAverage Response Time: %.2f\n", metrics.avgRT);
+
+    return metrics;
+}
+
+
+// Compare all scheduling algorithms
+void compareAllAlgorithms(ProcessList *list)
+{
+    AlgorithmMetrics results[4];
+
+    results[0] = runAndDisplay(FCFS, "FCFS", list);
+    results[1] = runAndDisplay(SJF, "SJF", list);
+    results[2] = runAndDisplay(PRIORITY, "PRIORITY", list);
+    results[3] = runAndDisplay(ROUND_ROBIN, "ROUND ROBIN", list);
+
+    printf("\n\n========== ALGORITHM COMPARISON ==========\n");
+
+    printf("\n%-15s %-15s %-15s %-15s\n",
+           "Algorithm", "Avg WT", "Avg TAT", "Avg RT");
+
+    printf("-------------------------------------------------------------\n");
+
+    const char *names[] = {
+        "FCFS",
+        "SJF",
+        "Priority",
+        "Round Robin"
+    };
+
+    for (int i = 0; i < 4; i++) {
+        printf("%-15s %-15.2f %-15.2f %-15.2f\n",
+               names[i],
+               results[i].avgWT,
+               results[i].avgTAT,
+               results[i].avgRT);
+    }
+}
+
+
+// Test Resource Management and Banker's Algorithm
+void testBankersAlgorithm(void)
+{
+    ResourceManager rm;
+
+    int processCount = 5;
+    int resourceCount = 3;
+
+    initializeResourceManager(&rm, processCount, resourceCount);
+
+    // Allocation matrix
+    int allocation[5][3] = {
+        {0, 1, 0},
+        {2, 0, 0},
+        {3, 0, 2},
+        {2, 1, 1},
+        {0, 0, 2}
+    };
+
+    // Maximum resource requirement matrix
+    int maximum[5][3] = {
+        {7, 5, 3},
+        {3, 2, 2},
+        {9, 0, 2},
+        {2, 2, 2},
+        {4, 3, 3}
+    };
+
+    // Available resources
+    int available[3] = {3, 3, 2};
+
+    // Insert resource data for each process
+    for (int i = 0; i < processCount; i++) {
+
+        int allocationRow[3];
+        int maximumRow[3];
+
+        for (int j = 0; j < resourceCount; j++) {
+            allocationRow[j] = allocation[i][j];
+            maximumRow[j] = maximum[i][j];
+        }
+
+        if (!setProcessResources(
+                &rm, i, i + 1, allocationRow, maximumRow)) {
+            printf("Error setting process resource data.\n");
+            return;
+        }
+    }
+
+    setAvailableResources(&rm, available);
+
+    calculateNeed(&rm);
+
+    printf("\n\n========== RESOURCE MANAGEMENT ==========\n");
+
+    displayResourceData(&rm);
+
+    // Check whether the system is in a safe state
+    int safeSequence[MAX_PROCESSES];
+
+    if (isSafeState(&rm, safeSequence)) {
+
+        printf("\nSystem is in a SAFE state.\n");
+
+        printf("Safe sequence: ");
+
+        for (int i = 0; i < processCount; i++) {
+            printf("P%d", safeSequence[i]);
+
+            if (i < processCount - 1)
+                printf(" -> ");
+        }
+
+        printf("\n");
+    }
+    else {
+        printf("\nSystem is in an UNSAFE state.\n");
+    }
+}
+
+
+// Main function
 int main(void)
 {
+    // =====================================
+    // STAGE 1: PROCESS MANAGEMENT
+    // =====================================
+
     ProcessList processList;
 
     initializeProcessList(&processList);
 
-    printf("Head: %p\n", (void *)processList.head);
-    printf("Size: %d\n", processList.size);
+    Process p1 = createProcess(1, 0, 5, 2);
+    Process p2 = createProcess(2, 1, 3, 1);
+    Process p3 = createProcess(3, 2, 8, 3);
+
+    addProcess(&processList, p1);
+    addProcess(&processList, p2);
+    addProcess(&processList, p3);
+
+    printf("\n========== PROCESS MANAGEMENT ==========\n");
+
+    displayProcesses(&processList);
+
+
+    // =====================================
+    // STAGES 2, 3, 4 AND 5:
+    // CPU SCHEDULING AND COMPARISON
+    // =====================================
+
+    compareAllAlgorithms(&processList);
+
+
+    // =====================================
+    // STAGE 6: RESOURCE MANAGEMENT
+    // BANKER'S ALGORITHM
+    // =====================================
+
+    testBankersAlgorithm();
+
+
+    // =====================================
+    // FREE MEMORY
+    // =====================================
+
+    freeProcessList(&processList);
+
+    printf("\nBackend execution completed successfully.\n");
 
     return 0;
 }

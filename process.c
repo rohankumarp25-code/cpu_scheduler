@@ -38,9 +38,10 @@ void addProcess(ProcessList *list, Process p){
     }
     else{
         ProcessNode *temp=list->head;
-        while(temp->next)
-            temp=temp->next;
-            temp->next=newNode;
+       while(temp->next) {
+    temp = temp->next;
+          }
+    temp->next = newNode;
         
     }
     (list->size)++;
@@ -151,7 +152,4 @@ int updateProcess(ProcessList *list, int processID,
         printf("Now The processlist is empty");
         list->size=0;
          list->head=NULL;
-     }
-     int main(){
-        return 0;
      }
