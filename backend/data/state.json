@@ -30,75 +30,45 @@
     },
     {
       "processID": 6,
-      "arrivalTime": 2,
-      "burstTime": 5,
-      "priority": 1,
+      "arrivalTime": 7,
+      "burstTime": 6,
+      "priority": 5,
       "state": "NEW"
     }
   ],
   "lastSchedule": {
     "ok": true,
-    "algorithm": "RR",
-    "timeQuantum": 3,
+    "algorithm": "FCFS",
+    "timeQuantum": null,
     "gantt": [
       {
         "processID": 1,
         "startTime": 0,
-        "endTime": 3,
+        "endTime": 5,
         "isIdle": false
       },
       {
         "processID": 2,
-        "startTime": 3,
-        "endTime": 6,
+        "startTime": 5,
+        "endTime": 8,
         "isIdle": false
       },
       {
         "processID": 3,
-        "startTime": 6,
-        "endTime": 9,
+        "startTime": 8,
+        "endTime": 16,
         "isIdle": false
       },
       {
         "processID": 4,
-        "startTime": 9,
-        "endTime": 12,
+        "startTime": 16,
+        "endTime": 22,
         "isIdle": false
       },
       {
         "processID": 6,
-        "startTime": 12,
-        "endTime": 15,
-        "isIdle": false
-      },
-      {
-        "processID": 1,
-        "startTime": 15,
-        "endTime": 17,
-        "isIdle": false
-      },
-      {
-        "processID": 3,
-        "startTime": 17,
-        "endTime": 20,
-        "isIdle": false
-      },
-      {
-        "processID": 4,
-        "startTime": 20,
-        "endTime": 23,
-        "isIdle": false
-      },
-      {
-        "processID": 6,
-        "startTime": 23,
-        "endTime": 25,
-        "isIdle": false
-      },
-      {
-        "processID": 3,
-        "startTime": 25,
-        "endTime": 27,
+        "startTime": 22,
+        "endTime": 28,
         "isIdle": false
       }
     ],
@@ -109,9 +79,9 @@
         "burstTime": 5,
         "priority": 2,
         "firstStartTime": 0,
-        "completionTime": 17,
-        "turnaroundTime": 17,
-        "waitingTime": 12,
+        "completionTime": 5,
+        "turnaroundTime": 5,
+        "waitingTime": 0,
         "responseTime": 0,
         "state": "TERMINATED"
       },
@@ -120,11 +90,11 @@
         "arrivalTime": 1,
         "burstTime": 3,
         "priority": 1,
-        "firstStartTime": 3,
-        "completionTime": 6,
-        "turnaroundTime": 5,
-        "waitingTime": 2,
-        "responseTime": 2,
+        "firstStartTime": 5,
+        "completionTime": 8,
+        "turnaroundTime": 7,
+        "waitingTime": 4,
+        "responseTime": 4,
         "state": "TERMINATED"
       },
       {
@@ -132,11 +102,11 @@
         "arrivalTime": 2,
         "burstTime": 8,
         "priority": 4,
-        "firstStartTime": 6,
-        "completionTime": 27,
-        "turnaroundTime": 25,
-        "waitingTime": 17,
-        "responseTime": 4,
+        "firstStartTime": 8,
+        "completionTime": 16,
+        "turnaroundTime": 14,
+        "waitingTime": 6,
+        "responseTime": 6,
         "state": "TERMINATED"
       },
       {
@@ -144,38 +114,38 @@
         "arrivalTime": 3,
         "burstTime": 6,
         "priority": 3,
-        "firstStartTime": 9,
-        "completionTime": 23,
-        "turnaroundTime": 20,
-        "waitingTime": 14,
-        "responseTime": 6,
+        "firstStartTime": 16,
+        "completionTime": 22,
+        "turnaroundTime": 19,
+        "waitingTime": 13,
+        "responseTime": 13,
         "state": "TERMINATED"
       },
       {
         "processID": 6,
-        "arrivalTime": 2,
-        "burstTime": 5,
-        "priority": 1,
-        "firstStartTime": 12,
-        "completionTime": 25,
-        "turnaroundTime": 23,
-        "waitingTime": 18,
-        "responseTime": 10,
+        "arrivalTime": 7,
+        "burstTime": 6,
+        "priority": 5,
+        "firstStartTime": 22,
+        "completionTime": 28,
+        "turnaroundTime": 21,
+        "waitingTime": 15,
+        "responseTime": 15,
         "state": "TERMINATED"
       }
     ],
     "averages": {
-      "avgWaitingTime": 12.6,
-      "avgTurnaroundTime": 18,
-      "avgResponseTime": 4.4,
-      "totalDuration": 27,
+      "avgWaitingTime": 7.6,
+      "avgTurnaroundTime": 13.2,
+      "avgResponseTime": 7.6,
+      "totalDuration": 28,
       "cpuUtilization": 100,
-      "contextSwitches": 9
+      "contextSwitches": 4
     }
   },
   "lastComparison": {
     "ok": true,
-    "timeQuantum": 3,
+    "timeQuantum": 2,
     "results": [
       {
         "algorithm": "FCFS",
@@ -200,15 +170,15 @@
             "isIdle": false
           },
           {
-            "processID": 6,
+            "processID": 4,
             "startTime": 16,
-            "endTime": 21,
+            "endTime": 22,
             "isIdle": false
           },
           {
-            "processID": 4,
-            "startTime": 21,
-            "endTime": 27,
+            "processID": 6,
+            "startTime": 22,
+            "endTime": 28,
             "isIdle": false
           }
         ],
@@ -254,31 +224,31 @@
             "arrivalTime": 3,
             "burstTime": 6,
             "priority": 3,
-            "firstStartTime": 21,
-            "completionTime": 27,
-            "turnaroundTime": 24,
-            "waitingTime": 18,
-            "responseTime": 18,
+            "firstStartTime": 16,
+            "completionTime": 22,
+            "turnaroundTime": 19,
+            "waitingTime": 13,
+            "responseTime": 13,
             "state": "TERMINATED"
           },
           {
             "processID": 6,
-            "arrivalTime": 2,
-            "burstTime": 5,
-            "priority": 1,
-            "firstStartTime": 16,
-            "completionTime": 21,
-            "turnaroundTime": 19,
-            "waitingTime": 14,
-            "responseTime": 14,
+            "arrivalTime": 7,
+            "burstTime": 6,
+            "priority": 5,
+            "firstStartTime": 22,
+            "completionTime": 28,
+            "turnaroundTime": 21,
+            "waitingTime": 15,
+            "responseTime": 15,
             "state": "TERMINATED"
           }
         ],
         "averages": {
-          "avgWaitingTime": 8.4,
-          "avgTurnaroundTime": 13.8,
-          "avgResponseTime": 8.4,
-          "totalDuration": 27,
+          "avgWaitingTime": 7.6,
+          "avgTurnaroundTime": 13.2,
+          "avgResponseTime": 7.6,
+          "totalDuration": 28,
           "cpuUtilization": 100,
           "contextSwitches": 4
         }
@@ -300,21 +270,21 @@
             "isIdle": false
           },
           {
-            "processID": 6,
+            "processID": 4,
             "startTime": 8,
-            "endTime": 13,
+            "endTime": 14,
             "isIdle": false
           },
           {
-            "processID": 4,
-            "startTime": 13,
-            "endTime": 19,
+            "processID": 6,
+            "startTime": 14,
+            "endTime": 20,
             "isIdle": false
           },
           {
             "processID": 3,
-            "startTime": 19,
-            "endTime": 27,
+            "startTime": 20,
+            "endTime": 28,
             "isIdle": false
           }
         ],
@@ -348,11 +318,11 @@
             "arrivalTime": 2,
             "burstTime": 8,
             "priority": 4,
-            "firstStartTime": 19,
-            "completionTime": 27,
-            "turnaroundTime": 25,
-            "waitingTime": 17,
-            "responseTime": 17,
+            "firstStartTime": 20,
+            "completionTime": 28,
+            "turnaroundTime": 26,
+            "waitingTime": 18,
+            "responseTime": 18,
             "state": "TERMINATED"
           },
           {
@@ -360,31 +330,31 @@
             "arrivalTime": 3,
             "burstTime": 6,
             "priority": 3,
-            "firstStartTime": 13,
-            "completionTime": 19,
-            "turnaroundTime": 16,
-            "waitingTime": 10,
-            "responseTime": 10,
+            "firstStartTime": 8,
+            "completionTime": 14,
+            "turnaroundTime": 11,
+            "waitingTime": 5,
+            "responseTime": 5,
             "state": "TERMINATED"
           },
           {
             "processID": 6,
-            "arrivalTime": 2,
-            "burstTime": 5,
-            "priority": 1,
-            "firstStartTime": 8,
-            "completionTime": 13,
-            "turnaroundTime": 11,
-            "waitingTime": 6,
-            "responseTime": 6,
+            "arrivalTime": 7,
+            "burstTime": 6,
+            "priority": 5,
+            "firstStartTime": 14,
+            "completionTime": 20,
+            "turnaroundTime": 13,
+            "waitingTime": 7,
+            "responseTime": 7,
             "state": "TERMINATED"
           }
         ],
         "averages": {
-          "avgWaitingTime": 7.4,
-          "avgTurnaroundTime": 12.8,
-          "avgResponseTime": 7.4,
-          "totalDuration": 27,
+          "avgWaitingTime": 6.8,
+          "avgTurnaroundTime": 12.4,
+          "avgResponseTime": 6.8,
+          "totalDuration": 28,
           "cpuUtilization": 100,
           "contextSwitches": 4
         }
@@ -406,21 +376,21 @@
             "isIdle": false
           },
           {
-            "processID": 6,
-            "startTime": 8,
-            "endTime": 13,
-            "isIdle": false
-          },
-          {
             "processID": 4,
-            "startTime": 13,
-            "endTime": 19,
+            "startTime": 8,
+            "endTime": 14,
             "isIdle": false
           },
           {
             "processID": 3,
-            "startTime": 19,
-            "endTime": 27,
+            "startTime": 14,
+            "endTime": 22,
+            "isIdle": false
+          },
+          {
+            "processID": 6,
+            "startTime": 22,
+            "endTime": 28,
             "isIdle": false
           }
         ],
@@ -454,11 +424,11 @@
             "arrivalTime": 2,
             "burstTime": 8,
             "priority": 4,
-            "firstStartTime": 19,
-            "completionTime": 27,
-            "turnaroundTime": 25,
-            "waitingTime": 17,
-            "responseTime": 17,
+            "firstStartTime": 14,
+            "completionTime": 22,
+            "turnaroundTime": 20,
+            "waitingTime": 12,
+            "responseTime": 12,
             "state": "TERMINATED"
           },
           {
@@ -466,97 +436,127 @@
             "arrivalTime": 3,
             "burstTime": 6,
             "priority": 3,
-            "firstStartTime": 13,
-            "completionTime": 19,
-            "turnaroundTime": 16,
-            "waitingTime": 10,
-            "responseTime": 10,
+            "firstStartTime": 8,
+            "completionTime": 14,
+            "turnaroundTime": 11,
+            "waitingTime": 5,
+            "responseTime": 5,
             "state": "TERMINATED"
           },
           {
             "processID": 6,
-            "arrivalTime": 2,
-            "burstTime": 5,
-            "priority": 1,
-            "firstStartTime": 8,
-            "completionTime": 13,
-            "turnaroundTime": 11,
-            "waitingTime": 6,
-            "responseTime": 6,
+            "arrivalTime": 7,
+            "burstTime": 6,
+            "priority": 5,
+            "firstStartTime": 22,
+            "completionTime": 28,
+            "turnaroundTime": 21,
+            "waitingTime": 15,
+            "responseTime": 15,
             "state": "TERMINATED"
           }
         ],
         "averages": {
-          "avgWaitingTime": 7.4,
+          "avgWaitingTime": 7.2,
           "avgTurnaroundTime": 12.8,
-          "avgResponseTime": 7.4,
-          "totalDuration": 27,
+          "avgResponseTime": 7.2,
+          "totalDuration": 28,
           "cpuUtilization": 100,
           "contextSwitches": 4
         }
       },
       {
         "algorithm": "RR",
-        "timeQuantum": 3,
+        "timeQuantum": 2,
         "gantt": [
           {
             "processID": 1,
             "startTime": 0,
-            "endTime": 3,
+            "endTime": 2,
             "isIdle": false
           },
           {
             "processID": 2,
-            "startTime": 3,
-            "endTime": 6,
+            "startTime": 2,
+            "endTime": 4,
             "isIdle": false
           },
           {
             "processID": 3,
+            "startTime": 4,
+            "endTime": 6,
+            "isIdle": false
+          },
+          {
+            "processID": 1,
             "startTime": 6,
-            "endTime": 9,
+            "endTime": 8,
             "isIdle": false
           },
           {
             "processID": 4,
-            "startTime": 9,
-            "endTime": 12,
+            "startTime": 8,
+            "endTime": 10,
+            "isIdle": false
+          },
+          {
+            "processID": 2,
+            "startTime": 10,
+            "endTime": 11,
+            "isIdle": false
+          },
+          {
+            "processID": 3,
+            "startTime": 11,
+            "endTime": 13,
             "isIdle": false
           },
           {
             "processID": 6,
-            "startTime": 12,
+            "startTime": 13,
             "endTime": 15,
             "isIdle": false
           },
           {
             "processID": 1,
             "startTime": 15,
-            "endTime": 17,
-            "isIdle": false
-          },
-          {
-            "processID": 3,
-            "startTime": 17,
-            "endTime": 20,
+            "endTime": 16,
             "isIdle": false
           },
           {
             "processID": 4,
-            "startTime": 20,
-            "endTime": 23,
-            "isIdle": false
-          },
-          {
-            "processID": 6,
-            "startTime": 23,
-            "endTime": 25,
+            "startTime": 16,
+            "endTime": 18,
             "isIdle": false
           },
           {
             "processID": 3,
-            "startTime": 25,
-            "endTime": 27,
+            "startTime": 18,
+            "endTime": 20,
+            "isIdle": false
+          },
+          {
+            "processID": 6,
+            "startTime": 20,
+            "endTime": 22,
+            "isIdle": false
+          },
+          {
+            "processID": 4,
+            "startTime": 22,
+            "endTime": 24,
+            "isIdle": false
+          },
+          {
+            "processID": 3,
+            "startTime": 24,
+            "endTime": 26,
+            "isIdle": false
+          },
+          {
+            "processID": 6,
+            "startTime": 26,
+            "endTime": 28,
             "isIdle": false
           }
         ],
@@ -567,9 +567,9 @@
             "burstTime": 5,
             "priority": 2,
             "firstStartTime": 0,
-            "completionTime": 17,
-            "turnaroundTime": 17,
-            "waitingTime": 12,
+            "completionTime": 16,
+            "turnaroundTime": 16,
+            "waitingTime": 11,
             "responseTime": 0,
             "state": "TERMINATED"
           },
@@ -578,11 +578,11 @@
             "arrivalTime": 1,
             "burstTime": 3,
             "priority": 1,
-            "firstStartTime": 3,
-            "completionTime": 6,
-            "turnaroundTime": 5,
-            "waitingTime": 2,
-            "responseTime": 2,
+            "firstStartTime": 2,
+            "completionTime": 11,
+            "turnaroundTime": 10,
+            "waitingTime": 7,
+            "responseTime": 1,
             "state": "TERMINATED"
           },
           {
@@ -590,11 +590,11 @@
             "arrivalTime": 2,
             "burstTime": 8,
             "priority": 4,
-            "firstStartTime": 6,
-            "completionTime": 27,
-            "turnaroundTime": 25,
-            "waitingTime": 17,
-            "responseTime": 4,
+            "firstStartTime": 4,
+            "completionTime": 26,
+            "turnaroundTime": 24,
+            "waitingTime": 16,
+            "responseTime": 2,
             "state": "TERMINATED"
           },
           {
@@ -602,33 +602,33 @@
             "arrivalTime": 3,
             "burstTime": 6,
             "priority": 3,
-            "firstStartTime": 9,
-            "completionTime": 23,
-            "turnaroundTime": 20,
-            "waitingTime": 14,
-            "responseTime": 6,
+            "firstStartTime": 8,
+            "completionTime": 24,
+            "turnaroundTime": 21,
+            "waitingTime": 15,
+            "responseTime": 5,
             "state": "TERMINATED"
           },
           {
             "processID": 6,
-            "arrivalTime": 2,
-            "burstTime": 5,
-            "priority": 1,
-            "firstStartTime": 12,
-            "completionTime": 25,
-            "turnaroundTime": 23,
-            "waitingTime": 18,
-            "responseTime": 10,
+            "arrivalTime": 7,
+            "burstTime": 6,
+            "priority": 5,
+            "firstStartTime": 13,
+            "completionTime": 28,
+            "turnaroundTime": 21,
+            "waitingTime": 15,
+            "responseTime": 6,
             "state": "TERMINATED"
           }
         ],
         "averages": {
-          "avgWaitingTime": 12.6,
-          "avgTurnaroundTime": 18,
-          "avgResponseTime": 4.4,
-          "totalDuration": 27,
+          "avgWaitingTime": 12.8,
+          "avgTurnaroundTime": 18.4,
+          "avgResponseTime": 2.8,
+          "totalDuration": 28,
           "cpuUtilization": 100,
-          "contextSwitches": 9
+          "contextSwitches": 14
         }
       }
     ]

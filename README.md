@@ -1,12 +1,7 @@
 # CPU Process and Resource Management Simulator
 
 **Project domain:** Operating Systems\
-**Implementation scope documented here:** C backend through Stage 6\
 **Core language:** C
-
-> This README documents only the backend implemented through Stage 6. It
-> intentionally excludes React, Node.js, Express, REST APIs, frontend
-> design and frontend integration.
 
 ------------------------------------------------------------------------
 
@@ -754,27 +749,8 @@ features unless they have been implemented.
   \[Rohan Kumar P\]   \[1RZ25CS140\]
   \[Rohan G\]   \[1RZ25CS139\]
   \[Nandan Gowtham M\]   \[RVCE26BCS433\]
-
-Replace placeholders with the actual names and work performed by each
-member.
-
 ------------------------------------------------------------------------
 
-## Academic Submission Checklist
-
-Before submitting:
-
--   Verify every description against the final C source code.
--   Confirm the priority convention and tie-breaking rules.
--   Confirm the Round Robin time quantum and queue-order convention.
--   Add actual terminal screenshots.
--   Include actual test outputs.
--   Add the institution's required cover and certificate pages.
--   Add course, faculty and team details.
--   Include references if required by the faculty.
--   Do not claim features or tests that have not been completed.
-
 **Project title:** CPU Process and Resource Management Simulator\
-**Project scope:** Backend implementation through Stage 6\
 **Implementation language:** C\
 **Domain:** Operating Systems
